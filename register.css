@@ -1,0 +1,53 @@
+.register-page { padding-top: 30px; padding-bottom: 100px; }
+.back-link { color: #718076; font-size: 13px; font-weight: 700; }
+.register-heading { margin: 46px 0 40px; }
+.register-heading h1 { margin: 14px 0; font-size: clamp(36px, 4vw, 52px); letter-spacing: -3px; }
+.register-heading > p:last-child { color: #718076; font-size: 14px; line-height: 1.8; }
+.register-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr); align-items: start; gap: 56px; }
+.registration-form { min-width: 0; }
+.registration-form section { border-top: 1px solid #dce5da; padding: 28px 0 38px; }
+.form-title { display: flex; gap: 16px; margin-bottom: 24px; }
+.form-title > span { font-size: 12px; font-weight: 800; color: #729c6c; padding-top: 5px; }
+.form-title h2 { margin: 0; font-size: 20px; letter-spacing: -1px; }
+.form-title p { color: #8b968d; font-size: 12px; margin: 8px 0 0; }
+.photo-upload { position: relative; min-height: 220px; padding: 18px; background: #f6f8f2; border: 1px dashed #cedccc; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.photo-placeholder { text-align: center; display: grid; gap: 7px; color: #718076; }
+.photo-placeholder span { font-size: 30px; font-weight: 400; color: #789c7a; }
+.photo-placeholder strong { font-size: 13px; }
+.photo-placeholder small { font-size: 11px; color: #98a59a; }
+.photo-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.photo-upload input:focus-visible + label { outline: 3px solid #609976; outline-offset: 2px; }
+.photo-button, .photo-remove { border: 1px solid #bdccbc; padding: 9px 15px; background: white; color: #355641; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.photo-remove { border: 0; padding: 2px; text-decoration: underline; background: transparent; }
+#photo-preview { width: 100%; max-height: 260px; object-fit: contain; }
+.photo-upload [hidden] { display: none; }
+.field { display: block; margin-top: 18px; font-size: 13px; font-weight: 700; }
+.field[hidden] { display: none; }
+.field > span, .method-field legend span { color: #92a094; font-size: 10px; font-weight: 500; }
+.field input, .field select, .field textarea { display: block; width: 100%; min-height: 46px; margin-top: 9px; padding: 12px; color: var(--ink); background: white; border: 1px solid #dce3db; border-radius: 0; font: inherit; font-weight: 400; }
+.field input::placeholder, .field textarea::placeholder { color: #adb8af; }
+.field select:disabled { background: #f4f5f1; color: #9aa79b; }
+.field textarea { resize: vertical; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field-help { display: block; margin: 8px 0 0; color: #8d998f; font-size: 11px; font-weight: 400; line-height: 1.6; }
+.method-field { padding: 0; margin: 22px 0 0; border: 0; }
+.method-field legend { font-size: 13px; font-weight: 700; }
+.method-options { display: flex; gap: 10px; margin-top: 10px; }
+.method-options label { flex: 1; display: flex; align-items: center; gap: 8px; padding: 14px; border: 1px solid #dce3db; font-size: 13px; cursor: pointer; }
+.method-options input { accent-color: var(--green); }
+.form-actions { border-top: 1px solid #dce5da; padding-top: 20px; }
+.form-actions > p { color: #718076; font-size: 12px; line-height: 1.7; }
+.form-actions button:disabled { opacity: .65; cursor: wait; }
+#registration-message { min-height: 1.5em; color: #315c40; font-weight: 700; }
+.register-aside { position: sticky; top: 30px; padding: 26px; background: #f3f7ed; }
+.register-aside h2 { margin: 18px 0 24px; font-size: 22px; letter-spacing: -1px; line-height: 1.4; }
+.register-aside ul { padding-left: 17px; color: #657969; font-size: 12px; line-height: 2.1; }
+.aside-note { margin-top: 28px; border-top: 1px solid #d6e4d1; padding-top: 20px; font-size: 12px; }
+.aside-note p { color: #728476; line-height: 1.7; }
+.register-aside > a { display: inline-block; margin-top: 15px; font-size: 12px; font-weight: 700; color: var(--green); }
+.register-footer { border-top: 1px solid #edf0eb; color: #7c8b7e; font-size: 12px; }
+.product-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.product-art .sample-tag, .product-art .art-caption { z-index: 2; }
+.product-art:has(.product-photo) .art-caption { background: #ffffffd9; padding: 4px 7px; }
+@media(max-width: 800px) { .register-layout { grid-template-columns: 1fr; gap: 25px; } .register-aside { position: static; } }
+@media(max-width: 480px) { .register-page { padding-top: 16px; padding-bottom: 60px; } .register-heading { margin: 34px 0; } .register-heading h1 { font-size: 35px; letter-spacing: -2px; } .field-grid { grid-template-columns: 1fr; gap: 0; } }

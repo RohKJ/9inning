@@ -1,0 +1,248 @@
+.logo-mark {
+  position: relative;
+  overflow: hidden;
+  background: #fffdf7;
+  color: var(--green);
+  border: 1px solid #d4d9cd;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.logo-number {
+  display: block;
+  line-height: 1;
+}
+
+.logo-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.logo-name {
+  display: block;
+  line-height: 1.15;
+}
+
+.logo-label small {
+  line-height: 1;
+  letter-spacing: 1.5px;
+}
+
+.logo-mark::before,
+.logo-mark::after {
+  position: absolute;
+  top: -4px;
+  width: 18px;
+  height: 42px;
+  border: 2px dashed #b84f4b;
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.logo-mark::before {
+  left: -13px;
+  transform: rotate(-12deg);
+}
+
+.logo-mark::after {
+  right: -13px;
+  transform: rotate(12deg);
+}
+
+.search-form {
+  margin-top: 38px;
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.search-controls {
+  display: flex;
+  gap: 8px;
+  max-width: 600px;
+}
+
+.search-controls input {
+  min-width: 0;
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #dce3db;
+  font: inherit;
+  font-size: 14px;
+}
+
+.search-controls button {
+  padding: 12px 18px;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.search-controls .reset-search {
+  border-color: #dce3db;
+  background: white;
+  color: var(--ink);
+}
+
+.filters {
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.filter-field {
+  display: grid;
+  gap: 7px;
+  min-width: 145px;
+}
+
+.filters select {
+  width: 100%;
+  min-height: 42px;
+}
+
+.filters select:disabled {
+  color: #8d988f;
+  background: #f2f4ef;
+}
+
+.filters #count {
+  padding-bottom: 12px;
+}
+
+.filter-hint {
+  margin: 0 0 22px;
+  color: #6e786f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0 16px;
+}
+
+.results-heading h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.results-heading #count {
+  color: #6e786f;
+  font-size: 12px;
+}
+
+.rental-product {
+  display: grid;
+  gap: 7px;
+  padding: 16px;
+  background: #f5f8f1;
+}
+
+.rental-product strong {
+  font-size: 15px;
+}
+
+.rental-product span,
+dialog .rental-help {
+  color: #6e786f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.rental-review {
+  padding: 16px;
+  border: 1px solid #dce7d7;
+  background: #f8faf5;
+}
+
+.rental-review h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.rental-review dl {
+  margin: 0;
+  font-size: 12px;
+}
+
+.rental-review dl div {
+  display: flex;
+  gap: 14px;
+  padding: 5px 0;
+}
+
+.rental-review dt {
+  min-width: 55px;
+  color: #6e786f;
+}
+
+.rental-review dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.rental-review p {
+  margin: 12px 0 0;
+  color: #6e786f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.gear-art {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 145px;
+  height: 145px;
+  border: 1px solid #ffffffa8;
+  border-radius: 50%;
+  color: #31523e;
+  background: #ffffff8a;
+}
+
+.gear-art span {
+  align-self: end;
+  font-size: 43px;
+  line-height: 1;
+}
+
+.gear-art strong {
+  align-self: start;
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+  .filter-field {
+    min-width: 0;
+    flex: 1 1 calc(50% - 7px);
+  }
+
+  .filters #count {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-bottom: 0;
+  }
+
+  .gear-art {
+    width: 110px;
+    height: 110px;
+  }
+}

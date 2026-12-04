@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>물품 등록 | 9이닝</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="catalog.css">
+  <link rel="stylesheet" href="register.css">
+  <script src="shared.js" defer></script>
+  <script src="register.js" defer></script>
+</head>
+<body>
+  <div class="prototype">시제품입니다. 등록한 정보는 이 브라우저에만 저장되며 다른 사람에게 공개되지 않습니다.</div>
+  <header class="header wrap">
+    <a class="logo" href="index.html" aria-label="9이닝 홈"><span class="logo-mark"><span class="logo-number">9</span></span><span class="logo-label"><span class="logo-name">9이닝</span><small>9INNING</small></span></a>
+    <a class="header-link" href="index.html?view=all#uniforms">물품 둘러보기 ↗</a>
+  </header>
+  <main class="register-page wrap">
+    <a class="back-link" href="index.html">← 홈으로</a>
+    <div class="register-heading"><p class="eyebrow">SHARE YOUR CHEER</p><h1>응원을 나눌 물품을<br>등록해 주세요.</h1><p>유니폼부터 응원용품까지. 물품 정보를 입력하고 등록 화면을 미리 확인할 수 있어요.</p></div>
+    <div class="register-layout">
+      <form id="registration-form" class="registration-form">
+        <section><div class="form-title"><span>01</span><div><h2>물품 사진</h2><p>사진이 없어도 등록할 수 있어요.</p></div></div>
+          <div class="photo-upload"><div id="photo-placeholder" class="photo-placeholder"><span>＋</span><strong>대표 사진을 선택해 주세요</strong><small>JPG, PNG, WEBP · 최대 1.5MB · 1장</small></div><img id="photo-preview" alt="선택한 물품 사진 미리보기" hidden><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><label class="photo-button" for="photo">사진 선택</label><button id="remove-photo" class="photo-remove" type="button" hidden>사진 삭제</button></div>
+          <p class="field-help">직접 촬영했거나 사용할 권한이 있는 사진을 선택해 주세요.</p>
+        </section>
+        <section><div class="form-title"><span>02</span><div><h2>물품 정보</h2><p>물품을 찾는 팬들에게 필요한 정보를 알려주세요.</p></div></div>
+          <label class="field">물품 이름 <span>필수</span><input name="name" maxlength="60" placeholder="예: KIA 타이거즈 홈 유니폼" required></label>
+          <div class="field-grid"><label class="field">구단 <span>필수</span><select name="team" required><option value="">구단 선택</option></select></label><label class="field">물품 종류 <span>필수</span><select name="category" required><option value="">물품 종류 선택</option></select></label></div>
+          <div class="field-grid"><label id="size-field" class="field" hidden>유니폼 사이즈 <span>필수</span><select name="size" disabled><option value="">사이즈 선택</option></select></label><label class="field">물품 상태 <span>필수</span><select name="condition" required><option value="">상태 선택</option><option>새 상품</option><option>사용감 적음</option><option>사용감 있음</option></select></label></div>
+          <label class="field">물품 설명 <span>필수</span><textarea name="description" maxlength="1000" rows="5" placeholder="디자인, 선수 마킹, 사용감 등 물품에 대해 알려주세요." required></textarea><small class="field-help">물품 상태를 구체적으로 적어주면 좋아요.</small></label>
+        </section>
+        <section><div class="form-title"><span>03</span><div><h2>대여 정보</h2><p>거래할 지역과 희망하는 전달 방법을 선택해 주세요.</p></div></div>
+          <div class="field-grid"><label class="field">물품 보관 지역 <span>필수</span><select name="region" required><option value="">지역 선택</option></select></label><label class="field">희망 대여 가격 (원) <span>필수</span><input name="price" type="number" min="0" max="10000000" step="1" placeholder="예: 12000" required></label></div>
+          <fieldset class="method-field"><legend>전달 방법 <span>필수 · 하나 이상</span></legend><div class="method-options"><label><input name="methods" type="checkbox" value="택배"> <span>📦 &nbsp;택배</span></label><label><input name="methods" type="checkbox" value="직거래"> <span>🤝 &nbsp;직거래</span></label></div><p class="field-help">직거래를 선택하면 보관 지역이 거래 가능 지역으로 표시됩니다.</p></fieldset>
+        </section>
+        <div class="form-actions"><p>등록 정보와 사진은 이 브라우저에만 저장됩니다. 인터넷에 공개되거나 실제 대여가 접수되지는 않아요.</p><button id="save-item" class="button primary" type="submit">내 브라우저에 등록하기 ↗</button><p id="registration-message" role="status" aria-live="polite"></p></div>
+      </form>
+      <aside class="register-aside"><p class="eyebrow">BEFORE YOU START</p><h2>좋은 거래는<br>자세한 소개에서 시작해요.</h2><ul><li>구단과 사이즈를 정확하게 입력해 주세요.</li><li>오염이나 사용감이 있다면 설명해 주세요.</li><li>직거래가 가능한 지역을 확인해 주세요.</li></ul><div class="aside-note"><strong>아직은 연습 단계예요</strong><p>현재는 등록한 브라우저에서만 확인할 수 있어요. 다른 사람과 공유하려면 서버와 계정 기능이 필요합니다.</p></div><a href="index.html?view=all#uniforms">등록한 물품 확인하기 ↗</a></aside>
+    </div>
+  </main>
+  <footer class="wrap register-footer"><span>9이닝 · 팬의 마음을 팬에게</span><a href="index.html">홈으로 돌아가기 ↑</a></footer>
+</body>
+</html>
