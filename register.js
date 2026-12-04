@@ -3,10 +3,12 @@ const photo = document.querySelector('#photo');
 const preview = document.querySelector('#photo-preview');
 const placeholder = document.querySelector('#photo-placeholder');
 const removePhoto = document.querySelector('#remove-photo');
+const photoMessage = document.querySelector('#photo-message');
 const message = document.querySelector('#registration-message');
 const saveButton = document.querySelector('#save-item');
 const photoLimit = 1.5 * 1024 * 1024;
 let previewUrl = '';
+let photoError = false;
 
 for (const value of teams) form.elements.team.add(new Option(value, value));
 for (const value of regions) form.elements.region.add(new Option(value, value));
@@ -33,11 +35,15 @@ function clearPreview() {
 photo.addEventListener('change', () => {
   clearPreview();
   message.textContent = '';
+  photoError = false;
+  photoMessage.textContent = '';
   const file = photo.files[0];
   if (!file) return;
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > photoLimit) {
     photo.value = '';
-    message.textContent = '사진은 1.5MB 이하의 JPG, PNG, WEBP 파일만 선택할 수 있어요.';
+    photoError = true;
+    photoMessage.textContent = '사진은 1.5MB 이하의 JPG, PNG, WEBP 파일만 선택할 수 있어요. 다른 사진을 선택하거나 사진 삭제를 눌러 주세요.';
+    removePhoto.hidden = false;
     return;
   }
   previewUrl = URL.createObjectURL(file);
@@ -46,7 +52,12 @@ photo.addEventListener('change', () => {
   placeholder.hidden = true;
   removePhoto.hidden = false;
 });
-removePhoto.addEventListener('click', () => { photo.value = ''; clearPreview(); });
+removePhoto.addEventListener('click', () => {
+  photo.value = '';
+  photoError = false;
+  photoMessage.textContent = '';
+  clearPreview();
+});
 
 function readPhoto(file) {
   return new Promise((resolve, reject) => {
@@ -60,6 +71,12 @@ function readPhoto(file) {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   message.textContent = '';
+  if (photoError) {
+    message.textContent = '사진 선택란의 오류를 확인해 주세요.';
+    photoMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    photo.focus();
+    return;
+  }
   const methods = [...form.querySelectorAll('input[name="methods"]:checked')].map(input => input.value);
   if (!methods.length) { message.textContent = '택배 또는 직거래를 하나 이상 선택해 주세요.'; return; }
   const name = form.elements.name.value.trim();

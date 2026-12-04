@@ -21,13 +21,15 @@
 .photo-remove { border: 0; padding: 2px; text-decoration: underline; background: transparent; }
 #photo-preview { width: 100%; max-height: 260px; object-fit: contain; }
 .photo-upload [hidden] { display: none; }
-.field { display: block; margin-top: 18px; font-size: 13px; font-weight: 700; }
-.field[hidden] { display: none; }
-.field > span, .method-field legend span { color: #92a094; font-size: 10px; font-weight: 500; }
-.field input, .field select, .field textarea { display: block; width: 100%; min-height: 46px; margin-top: 9px; padding: 12px; color: var(--ink); background: white; border: 1px solid #dce3db; border-radius: 0; font: inherit; font-weight: 400; }
-.field input::placeholder, .field textarea::placeholder { color: #adb8af; }
-.field select:disabled { background: #f4f5f1; color: #9aa79b; }
-.field textarea { resize: vertical; }
+.photo-message { margin: 8px 0 0; color: #ad3d39; font-size: 12px; line-height: 1.6; }
+.photo-message:empty { display: none; }
+.form-field { display: block; margin-top: 18px; font-size: 13px; font-weight: 700; }
+.form-field[hidden] { display: none; }
+.form-field > span, .method-field legend span { color: #92a094; font-size: 10px; font-weight: 500; }
+.form-field input, .form-field select, .form-field textarea { display: block; width: 100%; min-height: 46px; margin-top: 9px; padding: 12px; color: var(--ink); background: white; border: 1px solid #dce3db; border-radius: 0; font: inherit; font-weight: 400; }
+.form-field input::placeholder, .form-field textarea::placeholder { color: #adb8af; }
+.form-field select:disabled { background: #f4f5f1; color: #9aa79b; }
+.form-field textarea { resize: vertical; }
 .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .field-help { display: block; margin: 8px 0 0; color: #8d998f; font-size: 11px; font-weight: 400; line-height: 1.6; }
 .method-field { padding: 0; margin: 22px 0 0; border: 0; }
