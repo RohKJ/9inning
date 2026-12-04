@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="야구팬을 위한 유니폼 대여 플랫폼 9이닝 시제품">
+  <title>9이닝 | 응원하는 순간을 함께</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="prototype">이 화면은 개발 중인 시제품입니다. 상품과 대여 신청은 예시입니다.</div>
+  <header class="header wrap">
+    <a class="logo" href="#top" aria-label="9이닝 홈"><span class="logo-mark">9</span><span>9이닝 <small>9INNING</small></span></a>
+    <nav aria-label="주 메뉴"><a href="#uniforms">유니폼 둘러보기</a><a href="#how">이용 방법</a></nav>
+    <a class="header-link" href="#uniforms">유니폼 찾기 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy"><p class="eyebrow"><span></span> YOUR GAME DAY, TOGETHER</p><h1>오늘의 응원은<br><em>가볍게 빌려서.</em></h1><p class="intro">처음 가는 야구장도, 기다려온 원정 경기도.<br>마음에 드는 유니폼과 함께 응원의 순간을 채워보세요.</p><div class="hero-actions"><a class="button primary" href="#uniforms">유니폼 둘러보기 <span>↗</span></a><a class="text-link" href="#how">9이닝이 처음이라면 ↓</a></div><div class="hero-note"><span class="ball">✳</span><span>팬의 마음을 팬에게<br><strong>응원은 함께할수록 즐거우니까</strong></span></div></div>
+      <div class="hero-art" aria-hidden="true"><div class="art-top"><span>THE FAN'S CLOSET</span><span>EST. 2025 ↗</span></div><div class="field"><div class="field-line line-one"></div><div class="field-line line-two"></div><div class="jersey"><div class="jersey-neck"></div><span>9</span><small>YOUR TEAM</small></div><div class="orbit orbit-one">RENT & CHEER</div><div class="orbit orbit-two">9<br><small>INNING</small></div></div><div class="art-bottom"><span>응원의 순간을 나누다</span><span>01 / 09</span></div></div>
+    </section>
+    <section class="strip"><div class="wrap"><span>당신의 직관을 더 특별하게</span><span>✳</span><span>필요한 날만 가볍게</span><span>✳</span><span>택배와 직거래 모두 편하게</span><span>✳</span><span>팬과 팬을 잇는 응원</span></div></section>
+    <section id="uniforms" class="catalog wrap"><div class="section-heading"><div><p class="eyebrow">FIND YOUR UNIFORM</p><h2>오늘은 어떤 유니폼과<br>함께할까요?</h2></div><p>좋아하는 구단과 사이즈를 살펴보세요.<br>아래 유니폼은 화면 확인을 위한 예시입니다.</p></div><div class="filters"><label for="team">구단</label><select id="team"><option value="all">전체 구단</option></select><label for="size">사이즈</label><select id="size"><option value="all">전체 사이즈</option></select><span id="count" aria-live="polite"></span></div><div id="products" class="products"></div><p id="empty" class="empty" hidden>조건에 맞는 유니폼이 없어요. 다른 조건을 선택해 보세요.</p></section>
+    <section id="how" class="how"><div class="wrap"><p class="eyebrow">HOW IT WORKS</p><div class="section-heading"><h2>응원할 준비,<br>생각보다 간단해요.</h2><p>택배와 직거래를 모두 고려하고 있어요.<br>자세한 이용 정책은 준비 중입니다.</p></div><div class="steps"><article><span>01</span><h3>마음에 드는 유니폼 찾기</h3><p>구단과 사이즈를 살펴보고 나에게 맞는 유니폼을 골라요.</p></article><article><span>02</span><h3>날짜와 전달 방법 선택</h3><p>필요한 기간과 편한 전달 방법을 선택해 대여를 신청해요.</p></article><article><span>03</span><h3>즐겁게 응원하고 반납</h3><p>소중한 응원 순간을 보내고 정해진 방법으로 돌려주세요.</p></article></div></div></section>
+  </main>
+  <footer class="wrap"><a class="logo" href="#top"><span class="logo-mark">9</span><span>9이닝 <small>9INNING</small></span></a><p>9이닝 동안 하나 되는 응원.<br><span>본 사이트는 서비스 기획을 위한 시제품입니다.</span></p><a href="#top">맨 위로 ↑</a></footer>
+  <dialog id="rental-dialog" aria-labelledby="dialog-title"><form id="rental-form"><button class="close" type="button" aria-label="닫기">×</button><p class="eyebrow">RENTAL PREVIEW</p><h2 id="dialog-title">대여 신청 미리보기</h2><p id="selected-product"></p><p class="dialog-notice">시제품에서는 신청이 저장되거나 전달되지 않습니다.</p><label>대여 시작일<input name="start" type="date" required></label><label>반납 예정일<input name="end" type="date" required></label><label>전달 방법<select name="delivery" required><option value="">선택해 주세요</option><option>택배</option><option>직거래</option></select></label><button class="button primary submit" type="submit">신청 흐름 확인하기 ↗</button><p id="form-message" role="status" aria-live="polite"></p></form></dialog>
+</body>
+</html>
